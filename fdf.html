@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120a1c" id="metaThemeColor">
+<title>Наши дни ❤️</title>
+<style>
+:root{
+  --bg1:#120a1c; --bg2:#1f0f2e;
+  --card:rgba(30,16,44,0.72);
+  --card-border:rgba(255,170,215,0.18);
+  --text:#fff2f9; --muted:#c8a6d8;
+  --accent:#ff6fae; --accent2:#c084fc;
+  --pink-soft:#ffd3ea;
+  --shadow:0 12px 28px -14px rgba(0,0,0,0.85);
+  --blob1:#ff4d8c; --blob2:#9d5cff;
+  --nav-bg:rgba(20,10,30,0.92);
+  --nav-border:rgba(255,170,215,0.18);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+  --nav-h:78px;
+}
+[data-theme="light"]{
+  --bg1:#fff0f6; --bg2:#ffe0ef;
+  --card:rgba(255,255,255,0.85);
+  --card-border:rgba(255,120,180,0.35);
+  --text:#3d1d33; --muted:#a05b84;
+  --accent:#e84a8f; --accent2:#a855f7;
+  --pink-soft:#a03a6e;
+  --shadow:0 12px 28px -14px rgba(190,90,140,0.35);
+  --blob1:#ff8fc0; --blob2:#c9a3ff;
+  --nav-bg:rgba(255,255,255,0.95);
+  --nav-border:rgba(255,120,180,0.3);
+}
+[data-palette="sunset"]{ --accent:#ff7a59; --accent2:#ff4d8c; --blob1:#ff8a5c; --blob2:#ff5c9d; }
+[data-palette="midnight"]{ --accent:#6ea8ff; --accent2:#a78bfa; --blob1:#4d7cff; --blob2:#8b5cf6; }
+[data-palette="lavender"]{ --accent:#b57bff; --accent2:#e0a3ff; --blob1:#a06bff; --blob2:#d68cff; }
+[data-palette="mint"]{ --accent:#2dd4bf; --accent2:#6ee7b7; --blob1:#2dd4bf; --blob2:#86efac; }
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:10px 10px calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  min-height:100vh;
+  transition:background .5s ease,color .35s ease;
+  overflow-x:hidden;position:relative;
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+body.has-wallpaper::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:rgba(0,0,0,.55);
+  background-image:var(--wallpaper);
+  background-size:cover;background-position:center;
+}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;transition:background .5s ease;animation:float 14s ease-in-out infinite;}
+.blob.a{width:220px;height:220px;background:var(--blob1);top:-60px;left:-60px;}
+.blob.b{width:200px;height:200px;background:var(--blob2);bottom:-70px;right:-50px;animation-delay:-6s;}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(16px,-12px) scale(1.08);}}
+
+.app{width:100%;max-width:430px;position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 0;gap:8px;flex-wrap:wrap;}
+.hello{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+.avatars{display:flex;align-items:center;flex-shrink:0;}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:16px;border:2px solid var(--card-border);overflow:hidden;flex-shrink:0;position:relative;}
+.avatar img{width:100%;height:100%;object-fit:cover;}
+.avatar + .avatar{margin-left:-9px;}
+.avatar .heart-badge{position:absolute;bottom:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:8px;border:1px solid var(--card-border);}
+.hello .names{font-size:16px;font-weight:800;letter-spacing:-.3px;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hello .hi{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.theme-btn{width:38px;height:38px;border-radius:13px;border:1px solid var(--card-border);background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .15s ease;}
+.theme-btn:active{transform:scale(.92);}
+
+.section{display:none;flex-direction:column;gap:10px;animation:fadeIn .3s ease;}
+.section.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== LOVE WIDGET ===== */
+.love-widget{
+  position:relative;z-index:1;border-radius:26px;padding:18px 16px 16px;
+  background:linear-gradient(135deg,rgba(255,111,174,.22),rgba(192,132,252,.18));
+  border:1px solid var(--card-border);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  overflow:hidden;
+}
+.love-widget::before{
+  content:"";position:absolute;top:-40%;right:-20%;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,111,174,.35),transparent 70%);pointer-events:none;
+}
+.love-widget::after{
+  content:"";position:absolute;bottom:-30%;left:-15%;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,132,252,.3),transparent 70%);pointer-events:none;
+}
+.lw-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;margin-bottom:12px;}
+.lw-hearts{display:flex;align-items:center;gap:10px;}
+.lw-heart{font-size:26px;filter:drop-shadow(0 4px 10px rgba(255,80,150,.6));animation:heartbeat 1.8s ease-in-out infinite;}
+.lw-heart.small{font-size:16px;animation-delay:.4s;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}14%{transform:scale(1.18);}28%{transform:scale(1);}42%{transform:scale(1.12);}56%{transform:scale(1);}}
+.lw-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--pink-soft);}
+.lw-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+.lw-badge{font-size:9px;font-weight:800;padding:3px 8px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid var(--card-border);color:var(--pink-soft);white-space:nowrap;}
+.lw-timer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative;z-index:1;margin-bottom:12px;}
+.lw-unit{background:rgba(0,0,0,.28);border:1px solid rgba(255,170,215,.14);border-radius:16px;padding:10px 2px 7px;text-align:center;min-width:0;overflow:hidden;backdrop-filter:blur(8px);}
+[data-theme="light"] .lw-unit{background:rgba(255,255,255,.55);border-color:rgba(255,120,180,.28);}
+.lw-num{font-size:24px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,var(--pink-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+[data-theme="light"] .lw-num{background:linear-gradient(180deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;}
+.lw-cap{font-size:8px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin-top:4px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lw-meta{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;gap:8px;flex-wrap:wrap;}
+.lw-meta-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);font-weight:700;}
+.lw-meta-item b{color:var(--text);}
+.lw-anniv{font-size:9.5px;font-weight:800;padding:4px 9px;border-radius:100px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 12px -4px var(--accent);white-space:nowrap;}
+
+/* ===== QUICK ACTIONS ===== */
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative;z-index:1;}
+.qa{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:16px;border:1px solid var(--card-border);background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;font-family:inherit;box-shadow:var(--shadow);transition:transform .15s ease,background .2s;}
+.qa:active{transform:scale(.94);}
+.qa .qa-ico{font-size:20px;filter:drop-shadow(0 2px 6px rgba(255,100,170,.4));}
+.qa .qa-label{font-size:9px;font-weight:700;color:var(--muted);text-align:center;line-height:1.2;}
+
+.card{background:var(--card);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--card-border);border-radius:22px;padding:14px 12px 12px;box-shadow:var(--shadow);transition:background .35s ease,border-color .35s ease;position:relative;}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 100% 0%,rgba(255,140,200,.13),transparent 60%);border-radius:22px;}
+
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;position:relative;z-index:1;gap:6px;flex-wrap:wrap;}
+.card-head .label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;}
+.label .emoji{font-size:17px;filter:drop-shadow(0 0 6px rgba(255,120,180,.5));}
+.since{font-size:10.5px;font-weight:600;color:var(--pink-soft);background:rgba(255,120,180,.14);border:1px solid rgba(255,140,200,.3);padding:3px 9px;border-radius:100px;white-space:nowrap;}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative;z-index:1;}
+.unit{background:rgba(0,0,0,.22);border:1px solid rgba(255,170,215,.14);border-radius:14px;padding:8px 2px 6px;text-align:center;min-width:0;overflow:hidden;}
+[data-theme="light"] .unit{background:rgba(255,255,255,.65);border-color:rgba(255,120,180,.25);}
+.num{font-size:21px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--text),var(--pink-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cap{font-size:8.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-top:3px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+.progress-wrap{position:relative;z-index:1;margin-top:12px;}
+.progress-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600;gap:6px;flex-wrap:wrap;}
+.bar{height:8px;border-radius:100px;background:rgba(0,0,0,.28);overflow:hidden;border:1px solid rgba(255,170,215,.12);}
+[data-theme="light"] .bar{background:rgba(255,120,180,.15);}
+.fill{height:100%;border-radius:100px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(255,110,175,.5);transition:width .8s ease;}
+
+.compliment{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:18px;background:var(--card);border:1px dashed var(--card-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);}
+[data-theme="light"] .compliment{border-color:rgba(255,120,180,.55);}
+.compliment .ico{font-size:18px;flex-shrink:0;animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.16);}}
+.compliment p{font-size:12.5px;line-height:1.4;color:var(--text);font-weight:500;}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;border-radius:14px;border:1px solid var(--card-border);background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--text);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow);transition:transform .13s ease;}
+.btn:active{transform:scale(.96);}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;box-shadow:0 10px 22px -10px rgba(255,90,160,.65);}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.milestones{display:flex;flex-wrap:wrap;gap:5px;position:relative;z-index:1;margin-top:10px;}
+.ms{font-size:10px;font-weight:700;padding:4px 8px;border-radius:100px;background:rgba(0,0,0,.2);border:1px solid var(--card-border);color:var(--muted);}
+.ms.hit{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;box-shadow:0 5px 12px -6px var(--accent);}
+
+.switch-row{display:flex;gap:5px;flex-wrap:wrap;position:relative;z-index:1;margin-top:10px;}
+.chip{font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:100px;background:rgba(0,0,0,.2);border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;}
+.field label{font-size:10.5px;color:var(--muted);font-weight:700;}
+input[type="text"],input[type="date"],input[type="datetime-local"],input[type="search"],select,textarea{
+  width:100%;background:rgba(0,0,0,.22);border:1px solid var(--card-border);border-radius:12px;
+  padding:9px 10px;color:var(--text);font-family:inherit;font-size:12.5px;outline:none;
+}
+[data-theme="light"] input,[data-theme="light"] select,[data-theme="light"] textarea{background:rgba(255,255,255,.7);}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:44px;}
+input[type="file"]{font-size:11px;color:var(--muted);max-width:100%;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.muted{font-size:10.5px;color:var(--muted);line-height:1.35;}
+
+.daily .d-date{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.daily blockquote{font-size:13px;line-height:1.45;font-weight:600;}
+.daily .d-author{font-size:11px;color:var(--muted);margin-top:4px;}
+
+.media-day{display:flex;gap:10px;align-items:center;position:relative;z-index:1;}
+.media-day .art{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.media-day .md-title{font-size:13px;font-weight:700;}
+.media-day .md-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+
+.feed{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1;max-height:min(55vh,460px);overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--card-border) transparent;}
+.feed::-webkit-scrollbar{width:4px;}
+.feed::-webkit-scrollbar-thumb{background:var(--card-border);border-radius:100px;}
+.memory{display:flex;gap:9px;align-items:flex-start;background:rgba(0,0,0,.15);border:1px solid var(--card-border);border-radius:14px;padding:8px;}
+[data-theme="light"] .memory{background:rgba(255,255,255,.5);}
+.memory img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#000;}
+.memory .m-body{flex:1;min-width:0;}
+.memory .m-date{font-size:10px;color:var(--muted);font-weight:700;}
+.memory .m-title{font-size:12.5px;font-weight:700;margin:1px 0 2px;}
+.memory .m-text{font-size:11.5px;color:var(--muted);line-height:1.3;word-break:break-word;}
+.memory .m-actions{display:flex;flex-direction:column;gap:2px;flex-shrink:0;align-items:center;}
+.memory .m-del,.memory .m-edit{background:none;border:none;font-size:13px;cursor:pointer;padding:3px 5px;border-radius:6px;transition:background .15s;}
+.memory .m-del{color:var(--accent);}
+.memory .m-edit{color:var(--accent2);}
+.memory .m-del:hover,.memory .m-edit:hover{background:rgba(255,255,255,.08);}
+
+/* Цели */
+.goals{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1;margin-bottom:10px;}
+.goal{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;background:rgba(0,0,0,.15);border:1px solid var(--card-border);}
+[data-theme="light"] .goal{background:rgba(255,255,255,.55);}
+.goal.done{opacity:.6;}
+.goal .g-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;cursor:pointer;flex-shrink:0;font-size:12px;transition:all .2s;background:transparent;color:transparent;}
+.goal.done .g-check{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;}
+.goal .g-body{flex:1;min-width:0;}
+.goal .g-title{font-size:12.5px;font-weight:700;}
+.goal.done .g-title{text-decoration:line-through;}
+.goal .g-sub{font-size:10.5px;color:var(--muted);margin-top:1px;}
+.goal .g-del{background:none;border:none;color:var(--accent);font-size:14px;cursor:pointer;padding:2px 4px;}
+.goal-progress{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative;z-index:1;}
+.goal-progress .bar{flex:1;}
+.goal-progress .gp-text{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap;}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);transform:translateX(-50%) translateY(20px);background:rgba(30,16,44,.95);color:#fff;font-size:12px;font-weight:600;padding:10px 16px;border-radius:100px;border:1px solid rgba(255,170,215,.35);box-shadow:0 12px 26px -10px rgba(0,0,0,.7);z-index:99;opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:90vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:center;
+  padding:6px 10px calc(6px + var(--safe-bottom));
+  background:linear-gradient(to top, var(--nav-bg), transparent);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.nav-inner{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3px;
+  width:100%;max-width:430px;margin:0 auto;
+  background:var(--card);border:1px solid var(--nav-border);
+  border-radius:20px;padding:5px;box-shadow:var(--shadow);
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 3px;border-radius:15px;border:none;background:transparent;
+  color:var(--muted);font-family:inherit;font-size:9.5px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.nav-btn .n-ico{font-size:18px;transition:transform .2s;}
+.nav-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 5px 12px -7px var(--accent);}
+.nav-btn.active .n-ico{transform:scale(1.12);}
+.nav-btn:active{transform:scale(.94);}
+
+.search-row{display:flex;gap:6px;margin-bottom:8px;position:relative;z-index:1;}
+.filter-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;position:relative;z-index:1;}
+
+/* Палитры */
+.palettes{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.pal{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s;box-shadow:0 3px 8px -2px rgba(0,0,0,.4);}
+.pal:active{transform:scale(.9);}
+.pal.active{border-color:var(--text);transform:scale(1.1);}
+.pal.pink{background:linear-gradient(135deg,#ff6fae,#c084fc);}
+.pal.sunset{background:linear-gradient(135deg,#ff7a59,#ff4d8c);}
+.pal.midnight{background:linear-gradient(135deg,#6ea8ff,#a78bfa);}
+.pal.lavender{background:linear-gradient(135deg,#b57bff,#e0a3ff);}
+.pal.mint{background:linear-gradient(135deg,#2dd4bf,#6ee7b7);}
+
+@media(max-width:360px){
+  .num{font-size:18px;}
+  .lw-num{font-size:20px;}
+  .cap{font-size:7.5px;}
+  .card{padding:12px 10px 10px;border-radius:20px;}
+  .label{font-size:13px;}
+  .hello .names{font-size:14px;}
+  .avatar{width:30px;height:30px;font-size:14px;}
+  .btn{font-size:11.5px;padding:10px 8px;}
+  .nav-btn{font-size:8.5px;padding:6px 2px;}
+  .nav-btn .n-ico{font-size:16px;}
+  .qa .qa-ico{font-size:17px;}
+  .qa .qa-label{font-size:8px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="blob a"></div>
+<div class="blob b"></div>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+
+  <div class="topbar">
+    <div class="hello">
+      <div class="avatars">
+        <div class="avatar" id="avatar1">👩<span class="heart-badge">❤️</span></div>
+        <div class="avatar" id="avatar2">👨<span class="heart-badge">💜</span></div>
+      </div>
+      <div>
+        <div class="hi" id="greeting">привет, любимая 🌸</div>
+        <div class="names" id="namesTitle">Наша история</div>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Сменить тему">🌙</button>
+  </div>
+
+  <!-- Главная -->
+  <div class="section active" id="sec-home">
+
+    <!-- LOVE WIDGET -->
+    <div class="love-widget">
+      <div class="lw-top">
+        <div class="lw-hearts">
+          <span class="lw-heart">❤️</span>
+          <span class="lw-heart small">💜</span>
+          <div>
+            <div class="lw-title">Love Widget</div>
+            <div class="lw-sub" id="lwSub">вместе навсегда</div>
+          </div>
+        </div>
+        <div class="lw-badge" id="lwBadge">💞 активно</div>
+      </div>
+      <div class="lw-timer">
+        <div class="lw-unit"><div class="lw-num" id="lw-d">0</div><div class="lw-cap" id="lw-d-cap">дней</div></div>
+        <div class="lw-unit"><div class="lw-num" id="lw-h">00</div><div class="lw-cap" id="lw-h-cap">часов</div></div>
+        <div class="lw-unit"><div class="lw-num" id="lw-m">00</div><div class="lw-cap" id="lw-m-cap">минут</div></div>
+        <div class="lw-unit"><div class="lw-num" id="lw-s">00</div><div class="lw-cap" id="lw-s-cap">секунд</div></div>
+      </div>
+      <div class="lw-meta">
+        <div class="lw-meta-item">📅 <b id="lwSince">с 26.10.2026</b></div>
+        <div class="lw-anniv" id="lwAnniv">🎂 0 дн.</div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+      <button class="qa" data-sec="history">
+        <span class="qa-ico">📸</span>
+        <span class="qa-label">История</span>
+      </button>
+      <button class="qa" data-sec="goals">
+        <span class="qa-ico">🎯</span>
+        <span class="qa-label">Цели</span>
+      </button>
+      <button class="qa" id="qaCompliment">
+        <span class="qa-ico">💌</span>
+        <span class="qa-label">Комплимент</span>
+      </button>
+      <button class="qa" data-sec="settings">
+        <span class="qa-ico">⚙️</span>
+        <span class="qa-label">Настройки</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">💞</span> Вместе</div>
+        <div class="since" id="since-rel">с 26.10.2026</div>
+      </div>
+      <div class="grid">
+        <div class="unit"><div class="num" id="rel-d">0</div><div class="cap" id="rel-d-cap">дней</div></div>
+        <div class="unit"><div class="num" id="rel-h">00</div><div class="cap" id="rel-h-cap">часов</div></div>
+        <div class="unit"><div class="num" id="rel-m">00</div><div class="cap" id="rel-m-cap">минут</div></div>
+        <div class="unit"><div class="num" id="rel-s">00</div><div class="cap" id="rel-s-cap">секунд</div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="rel-left-label">до следующей годовщины 🎂</span>
+          <span id="rel-left">0 дн.</span>
+        </div>
+        <div class="bar"><div class="fill" id="rel-fill"></div></div>
+      </div>
+      <div class="milestones" id="milestones"></div>
+      <div class="switch-row" id="formatSwitch">
+        <button class="chip active" data-fmt="dhm">дни</button>
+        <button class="chip" data-fmt="weeks">недели</button>
+        <button class="chip" data-fmt="months">месяцы</button>
+        <button class="chip" data-fmt="years">годы</button>
+      </div>
+      <div class="muted" id="formatInfo" style="margin-top:8px;position:relative;z-index:1;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">🤍</span> Знакомы</div>
+        <div class="since" id="since-acq">с 23.10.2026</div>
+      </div>
+      <div class="grid">
+        <div class="unit"><div class="num" id="acq-d">0</div><div class="cap">дней</div></div>
+        <div class="unit"><div class="num" id="acq-h">00</div><div class="cap">часов</div></div>
+        <div class="unit"><div class="num" id="acq-m">00</div><div class="cap">минут</div></div>
+        <div class="unit"><div class="num" id="acq-s">00</div><div class="cap">секунд</div></div>
+      </div>
+      <div class="muted" id="diffInfo" style="margin-top:10px;position:relative;z-index:1;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">🎂</span> День рождения</div>
+        <div class="since" id="bd-label">—</div>
+      </div>
+      <div class="progress-wrap" style="margin-top:0;">
+        <div class="progress-top">
+          <span id="bd-title">до дня рождения</span>
+          <span id="bd-left">—</span>
+        </div>
+        <div class="bar"><div class="fill" id="bd-fill"></div></div>
+      </div>
+      <div id="bd-congrats" class="muted" style="margin-top:10px;position:relative;z-index:1;display:none;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">📖</span> Цитата дня</div>
+        <div class="since" id="quote-date">—</div>
+      </div>
+      <div class="daily">
+        <blockquote id="quoteText">—</blockquote>
+        <div class="d-author" id="quoteAuthor"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">🎬</span> Фильм/песня дня</div>
+      </div>
+      <div class="media-day">
+        <div class="art" id="mediaArt">🎵</div>
+        <div>
+          <div class="md-title" id="mediaTitle">—</div>
+          <div class="md-sub" id="mediaSub">добавьте список в настройках</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compliment">
+      <span class="ico">💌</span>
+      <p id="complimentText">Ты — моё самое любимое время суток.</p>
+    </div>
+  </div>
+
+  <!-- История -->
+  <div class="section" id="sec-history">
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">📸</span> Воспоминания</div>
+        <div class="since" id="memCount">0</div>
+      </div>
+      <div class="search-row">
+        <input type="search" id="memSearch" placeholder="🔍 Поиск...">
+      </div>
+      <div class="filter-row" id="memFilter">
+        <button class="chip active" data-filter="all">Все</button>
+        <button class="chip" data-filter="photo">С фото</button>
+        <button class="chip" data-filter="text">Текст</button>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div style="margin-top:10px;position:relative;z-index:1;">
+        <div class="field"><label>Дата</label><input type="date" id="memDate"></div>
+        <div class="field"><label>Заголовок</label><input type="text" id="memTitle" placeholder="Например: первое свидание"></div>
+        <div class="field"><label>Текст</label><textarea id="memText" placeholder="Что запомнилось?"></textarea></div>
+        <div class="field"><label>Фото</label><input type="file" id="memPhoto" accept="image/*"></div>
+        <button class="btn primary" id="memAdd" style="width:100%;">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Цели -->
+  <div class="section" id="sec-goals">
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">🎯</span> Наши цели</div>
+        <div class="since" id="goalsCount">0</div>
+      </div>
+      <div class="goal-progress">
+        <div class="bar"><div class="fill" id="goalsFill" style="width:0%"></div></div>
+        <span class="gp-text" id="goalsText">0 / 0</span>
+      </div>
+      <div class="goals" id="goalsList"></div>
+      <div style="margin-top:8px;position:relative;z-index:1;">
+        <div class="field"><label>Новая цель</label><input type="text" id="goalInput" placeholder="Например: поехать в Париж"></div>
+        <button class="btn primary" id="goalAdd" style="width:100%;">Добавить цель</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">🏆</span> Достижения</div>
+      </div>
+      <div class="milestones" id="achieveList" style="margin-top:0;"></div>
+    </div>
+  </div>
+
+  <!-- Настройки -->
+  <div class="section" id="sec-settings">
+    <div class="card">
+      <div class="card-head">
+        <div class="label"><span class="emoji">⚙️</span> Настройки</div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Ваше имя</label><input type="text" id="name1" placeholder="Она"></div>
+        <div class="field"><label>Его имя</label><input type="text" id="name2" placeholder="Он"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Фото 1</label><input type="file" id="ava1" accept="image/*"></div>
+        <div class="field"><label>Фото 2</label><input type="file" id="ava2" accept="image/*"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Дата знакомства</label><input type="datetime-local" id="acqDate"></div>
+        <div class="field"><label>Дата отношений</label><input type="datetime-local" id="relDate"></div>
+      </div>
+      <div class="field"><label>День рождения</label><input type="date" id="bdDate"></div>
+      <div class="field">
+        <label>Палитра</label>
+        <div class="palettes" id="palettes">
+          <div class="pal pink active" data-pal="pink"></div>
+          <div class="pal sunset" data-pal="sunset"></div>
+          <div class="pal midnight" data-pal="midnight"></div>
+          <div class="pal lavender" data-pal="lavender"></div>
+          <div class="pal mint" data-pal="mint"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Обои</label>
+        <input type="file" id="wallpaper" accept="image/*">
+        <button class="btn" id="wallpaperClear" style="margin-top:6px;">Убрать обои</button>
+      </div>
+      <div class="field">
+        <label>Список «фильм/песня дня»</label>
+        <textarea id="mediaList" placeholder="Название 1&#10;Название 2"></textarea>
+      </div>
+      <div class="row2">
+        <button class="btn" id="exportBtn">⬇️ Экспорт</button>
+        <button class="btn" id="importBtn">⬆️ Импорт</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" style="display:none;">
+      <button class="btn" id="resetBtn" style="margin-top:6px;">🗑 Сбросить всё</button>
+    </div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-sec="home"><span class="n-ico">🏠</span><span>Главная</span></button>
+    <button class="nav-btn" data-sec="history"><span class="n-ico">📸</span><span>История</span></button>
+    <button class="nav-btn" data-sec="goals"><span class="n-ico">🎯</span><span>Цели</span></button>
+    <button class="nav-btn" data-sec="settings"><span class="n-ico">⚙️</span><span>Настройки</span></button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+
+  const LS = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){
+      try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+      catch(e){
+        if (e && e.name === 'QuotaExceededError') toast('Хранилище переполнено — уменьшите фото');
+        return false;
+      }
+    },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  const DEFAULTS = {
+    name1:'Она', name2:'Он', ava1:'', ava2:'',
+    relStart:'2026-10-26T13:33', acqStart:'2026-10-23T13:44',
+    bdDate:'2000-06-15', palette:'pink', theme:'dark', wallpaper:'',
+    mediaList:'La La Land\nТитаник\nNotting Hill\nAmelie\n500 дней лета',
+    memories:[], goals:[]
+  };
+  let S = Object.assign({}, DEFAULTS, LS.get('love-app-v3', {}));
+  function save(){ LS.set('love-app-v3', S); }
+
+  const pad = n => String(n).padStart(2, '0');
+  const $ = id => document.getElementById(id);
+
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+  function parseLocal(dt){
+    if (!dt) return new Date(NaN);
+    if (dt instanceof Date) return dt;
+    const d = new Date(dt);
+    return isNaN(d) ? new Date(NaN) : d;
+  }
+  function fmtDateRu(d){
+    if (!d || isNaN(d)) return '—';
+    return pad(d.getDate()) + '.' + pad(d.getMonth()+1) + '.' + d.getFullYear();
+  }
+  function diffParts(start){
+    const now = new Date();
+    let ms = now - start;
+    if (ms < 0) ms = 0;
+    const total = Math.floor(ms / 1000);
+    return { d:Math.floor(total/86400), h:Math.floor((total%86400)/3600), m:Math.floor((total%3600)/60), s:total%60 };
+  }
+
+  const root = document.documentElement;
+  const themeBtn = $('themeToggle');
+  const metaTheme = $('metaThemeColor');
+
+  function applyTheme(theme){
+    const isLight = theme === 'light';
+    if (isLight) root.setAttribute('data-theme','light');
+    else root.removeAttribute('data-theme');
+    themeBtn.textContent = isLight ? '☀️' : '🌙';
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#fff0f6' : '#120a1c');
+    S.theme = theme; save();
+  }
+  function applyPalette(p){
+    root.setAttribute('data-palette', p || 'pink');
+    document.querySelectorAll('.pal').forEach(el => el.classList.toggle('active', el.dataset.pal === (p || 'pink')));
+    S.palette = p || 'pink'; save();
+  }
+  function applyWallpaper(dataUrl){
+    if (dataUrl){
+      document.body.classList.add('has-wallpaper');
+      document.body.style.setProperty('--wallpaper', `url("${dataUrl}")`);
+    } else {
+      document.body.classList.remove('has-wallpaper');
+      document.body.style.removeProperty('--wallpaper');
+    }
+    S.wallpaper = dataUrl || ''; save();
+  }
+  themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
+
+  if (!LS.get('love-app-v3', {}).hasOwnProperty('theme')){
+    const h = new Date().getHours();
+    S.theme = (h >= 7 && h < 21) ? 'light' : 'dark';
+  }
+
+  function renderIdentity(){
+    $('name1').value = S.name1 || '';
+    $('name2').value = S.name2 || '';
+    const n1 = S.name1 || 'Она', n2 = S.name2 || 'Он';
+    $('namesTitle').textContent = `${n1} ❤️ ${n2}`;
+    $('greeting').textContent = `привет, ${n1.toLowerCase()} 🌸`;
+    $('avatar1').innerHTML = (S.ava1 ? `<img src="${S.ava1}" alt="">` : '👩') + '<span class="heart-badge">❤️</span>';
+    $('avatar2').innerHTML = (S.ava2 ? `<img src="${S.ava2}" alt="">` : '👨') + '<span class="heart-badge">💜</span>';
+  }
+  function renderSinceLabels(){
+    const rel = parseLocal(S.relStart), acq = parseLocal(S.acqStart);
+    $('since-rel').textContent = 'с ' + fmtDateRu(rel);
+    $('since-acq').textContent = 'с ' + fmtDateRu(acq);
+    $('relDate').value = S.relStart || '';
+    $('acqDate').value = S.acqStart || '';
+    $('bdDate').value = S.bdDate || '';
+    $('bd-label').textContent = S.bdDate ? '🎂 ' + fmtDateRu(parseLocal(S.bdDate)) : '—';
+    $('lwSince').textContent = 'с ' + fmtDateRu(rel);
+  }
+
+  let currentFormat = 'dhm';
+  function setTimer(prefix, start){
+    const t = diffParts(start);
+    const dEl=$(prefix+'-d'), hEl=$(prefix+'-h'), mEl=$(prefix+'-m'), sEl=$(prefix+'-s');
+    if (prefix === 'rel' && currentFormat !== 'dhm'){
+      const totalDays = t.d;
+      if (currentFormat === 'weeks'){
+        const w = Math.floor(totalDays/7), rd = totalDays%7;
+        dEl.textContent = w; hEl.textContent = pad(rd); mEl.textContent = '—'; sEl.textContent = '—';
+        $('rel-d-cap').textContent='недель'; $('rel-h-cap').textContent='дней'; $('rel-m-cap').textContent=''; $('rel-s-cap').textContent='';
+      } else if (currentFormat === 'months'){
+        const mo = Math.floor(totalDays/30.44), rd = Math.round(totalDays - mo*30.44);
+        dEl.textContent = mo; hEl.textContent = pad(rd); mEl.textContent = '—'; sEl.textContent = '—';
+        $('rel-d-cap').textContent='месяцев'; $('rel-h-cap').textContent='дней'; $('rel-m-cap').textContent=''; $('rel-s-cap').textContent='';
+      } else if (currentFormat === 'years'){
+        const y = Math.floor(totalDays/365.25), rd = Math.round(totalDays - y*365.25);
+        dEl.textContent = y; hEl.textContent = pad(rd); mEl.textContent = '—'; sEl.textContent = '—';
+        $('rel-d-cap').textContent='лет'; $('rel-h-cap').textContent='дней'; $('rel-m-cap').textContent=''; $('rel-s-cap').textContent='';
+      }
+    } else {
+      dEl.textContent = t.d; hEl.textContent = pad(t.h); mEl.textContent = pad(t.m); sEl.textContent = pad(t.s);
+      if (prefix === 'rel'){
+        $('rel-d-cap').textContent='дней'; $('rel-h-cap').textContent='часов'; $('rel-m-cap').textContent='минут'; $('rel-s-cap').textContent='секунд';
+      }
+    }
+    return t;
+  }
+  function renderFormatInfo(rel){
+    const el = $('formatInfo');
+    const td = rel.d;
+    if (currentFormat === 'dhm') el.textContent = `Итого: ${rel.d} дн. ${pad(rel.h)}:${pad(rel.m)}:${pad(rel.s)}`;
+    else if (currentFormat === 'weeks') el.textContent = `Это ${Math.floor(td/7)} нед. и ${td%7} дн.`;
+    else if (currentFormat === 'months'){ const m=Math.floor(td/30.44); el.textContent = `Это ~${m} мес. и ${Math.round(td-m*30.44)} дн.`; }
+    else if (currentFormat === 'years'){ const y=Math.floor(td/365.25); el.textContent = `Это ~${y} г. и ${Math.round(td-y*365.25)} дн.`; }
+  }
+  function nextAnniversary(start){
+    const now = new Date(); const y = now.getFullYear();
+    let next = new Date(start); next.setFullYear(y);
+    if (isNaN(next)) return new Date(NaN);
+    if (next.getMonth() !== start.getMonth()) next = new Date(y, start.getMonth(), 28);
+    if (next <= now){ next = new Date(y+1, start.getMonth(), Math.min(start.getDate(),28)); if (next <= now) next.setFullYear(y+2); }
+    return next;
+  }
+  function updateAnniversaryProgress(relStart){
+    if (isNaN(relStart)) return;
+    const now = new Date(); const next = nextAnniversary(relStart);
+    if (isNaN(next)) return;
+    const prev = new Date(next); prev.setFullYear(next.getFullYear()-1);
+    const totalMs = next - prev, passedMs = now - prev;
+    const percent = Math.max(0, Math.min(100, (passedMs/totalMs)*100));
+    $('rel-fill').style.width = percent.toFixed(2) + '%';
+    const leftDays = Math.ceil((next-now)/86400000);
+    const yearsCount = next.getFullYear() - relStart.getFullYear();
+    $('rel-left').textContent = leftDays > 0 ? leftDays + ' дн.' : 'сегодня! 🎉';
+    $('rel-left-label').textContent = `до ${yearsCount}-й годовщины 🎂`;
+    $('lwAnniv').textContent = leftDays > 0 ? `🎂 ${leftDays} дн.` : '🎂 сегодня!';
+  }
+  const MILESTONES = [100,365,500,730,1000,1095,1460,1825,2000,2555,3000,3650];
+  function renderMilestones(rel){
+    const box = $('milestones'); box.innerHTML='';
+    MILESTONES.forEach(m => {
+      const el = document.createElement('span');
+      el.className = 'ms' + (rel.d >= m ? ' hit' : '');
+      el.textContent = m + ' дн.';
+      box.appendChild(el);
+    });
+  }
+  function renderDiff(rel, acq){
+    const diff = rel.d - acq.d;
+    const el = $('diffInfo');
+    if (diff > 0) el.textContent = `Вместе на ${diff} дн. больше, чем знакомы 💞`;
+    else if (diff < 0) el.textContent = `Знакомы на ${-diff} дн. дольше, чем вместе 🤍`;
+    else el.textContent = `Одинаково долго ✨`;
+  }
+  function updateBirthday(){
+    if (!S.bdDate){ $('bd-congrats').style.display='none'; return; }
+    const now = new Date(); const bd = parseLocal(S.bdDate);
+    if (isNaN(bd)){ $('bd-congrats').style.display='none'; return; }
+    const thisYear = new Date(now.getFullYear(), bd.getMonth(), bd.getDate());
+    let next = thisYear;
+    if (thisYear < new Date(now.getFullYear(), now.getMonth(), now.getDate())) next = new Date(now.getFullYear()+1, bd.getMonth(), bd.getDate());
+    const isToday = next.getMonth() === now.getMonth() && next.getDate() === now.getDate();
+    const yearStart = new Date(next.getFullYear()-1, next.getMonth(), next.getDate());
+    const totalYearMs = next - yearStart, passedMs = now - yearStart;
+    const percent = Math.max(0, Math.min(100, (passedMs/totalYearMs)*100));
+    $('bd-fill').style.width = percent.toFixed(2) + '%';
+    const leftDays = Math.ceil((next-now)/86400000);
+    $('bd-left').textContent = isToday ? 'сегодня! 🎉' : leftDays + ' дн.';
+    $('bd-title').textContent = isToday ? 'С днём рождения! 🎉' : 'до дня рождения';
+    const cong = $('bd-congrats');
+    if (isToday){ cong.style.display='block'; cong.textContent = `🎉 С днём рождения, ${S.name1||'любимая'}! 💕`; }
+    else cong.style.display='none';
+  }
+
+  const QUOTES = [
+    ['Ты — моё самое любимое время суток.',''],
+    ['С тобой даже вторник похож на пятницу.',''],
+    ['Ты — та причина, по которой я улыбаюсь телефону.',''],
+    ['В мире, полном хаоса, ты — мой покой.',''],
+    ['Я бы выбрал тебя в каждой из параллельных вселенных.',''],
+    ['Ты — мой план на все выходные и на всю жизнь.',''],
+    ['С тобой я дома, даже если мы просто идём за кофе.',''],
+    ['Любить — значит видеть человека таким, каким его задумал Бог.','Ф. М. Достоевский'],
+    ['Ты — лучшее, что случилось со мной без предупреждения.',''],
+    ['Наши секунды вместе стоят дороже любых часов.','']
+  ];
+  function dayIndex(total, mod){ return ((total % mod) + mod) % mod; }
+  function renderQuote(){
+    const now = new Date();
+    const seed = Math.floor(now/86400000);
+    const idx = dayIndex(seed, QUOTES.length);
+    const q = QUOTES[idx];
+    $('quote-date').textContent = pad(now.getDate()) + '.' + pad(now.getMonth()+1);
+    $('quoteText').textContent = '«' + q[0] + '»';
+    $('quoteAuthor').textContent = q[1] ? '— ' + q[1] : '';
+  }
+  function renderMediaOfDay(){
+    const list = (S.mediaList||'').split('\n').map(s=>s.trim()).filter(Boolean);
+    const title=$('mediaTitle'), sub=$('mediaSub'), art=$('mediaArt');
+    if (!list.length){ title.textContent='—'; sub.textContent='добавьте список в настройках'; art.textContent='🎵'; return; }
+    const seed = Math.floor(Date.now()/86400000);
+    const idx = dayIndex(seed, list.length);
+    title.textContent = list[idx];
+    sub.textContent = 'случайный выбор на сегодня';
+    art.textContent = /фильм|кино|movie/i.test(list[idx]) ? '🎬' : '🎵';
+  }
+
+  const COMPLIMENTS = [
+    "Ты — моё самое любимое время суток.",
+    "С тобой даже вторник похож на пятницу.",
+    "Твоя улыбка — лучший будильник на свете.",
+    "Я бы выбрал тебя в каждой из параллельных вселенных.",
+    "Ты — мой любимый человек и мой любимый шум.",
+    "Рядом с тобой время летит, а мир становится тише.",
+    "Ты делаешь обычные дни особенными просто тем, что ты есть.",
+    "Моё сердце знает твой номер наизусть.",
+    "С тобой я дома, даже если мы просто идём за кофе.",
+    "Ты — та причина, по которой я улыбаюсь телефону."
+  ];
+  let lastCompliment = -1;
+  function showRandomCompliment(){
+    let idx;
+    do { idx = Math.floor(Math.random()*COMPLIMENTS.length); }
+    while (idx === lastCompliment && COMPLIMENTS.length > 1);
+    lastCompliment = idx;
+    const el = $('complimentText');
+    el.style.opacity = 0;
+    setTimeout(() => { el.textContent = COMPLIMENTS[idx]; el.style.opacity = 1; }, 180);
+  }
+  $('complimentText').style.transition = 'opacity .25s ease';
+
+  /* Воспоминания */
+  let pendingPhoto = '';
+  let memSearchQuery = '';
+  let memFilterMode = 'all';
+  function renderMemories(){
+    const feed = $('feed'); feed.innerHTML = '';
+    let list = (S.memories||[]).slice().sort((a,b)=>(a.date<b.date?1:-1));
+    if (memFilterMode === 'photo') list = list.filter(m=>m.photo);
+    if (memFilterMode === 'text') list = list.filter(m=>!m.photo);
+    if (memSearchQuery){
+      const q = memSearchQuery.toLowerCase();
+      list = list.filter(m =>
+        (m.title||'').toLowerCase().includes(q) ||
+        (m.text||'').toLowerCase().includes(q) ||
+        (m.date||'').includes(q)
+      );
+    }
+    $('memCount').textContent = list.length;
+    if (!list.length){
+      const p = document.createElement('div');
+      p.className = 'muted';
+      p.textContent = memSearchQuery || memFilterMode !== 'all' ? 'Ничего не найдено 🔍' : 'Пока пусто 💕';
+      feed.appendChild(p);
+      return;
+    }
+    list.forEach(m => {
+      const row = document.createElement('div'); row.className = 'memory';
+      if (m.photo){
+        const img = document.createElement('img'); img.src = m.photo; img.alt = '';
+        row.appendChild(img);
+      }
+      const body = document.createElement('div'); body.className='m-body';
+      const date = document.createElement('div'); date.className='m-date';
+      date.textContent = m.date ? fmtDateRu(parseLocal(m.date)) : '—';
+      const title = document.createElement('div'); title.className='m-title';
+      title.textContent = m.title || 'Воспоминание';
+      const text = document.createElement('div'); text.className='m-text';
+      text.textContent = m.text || '';
+      body.appendChild(date); body.appendChild(title); body.appendChild(text);
+      row.appendChild(body);
+
+      const actions = document.createElement('div'); actions.className='m-actions';
+      const edit = document.createElement('button'); edit.className='m-edit'; edit.textContent='✎';
+      edit.addEventListener('click', () => {
+        const t = prompt('Заголовок:', m.title||''); if (t===null) return;
+        const x = prompt('Текст:', m.text||''); if (x===null) return;
+        m.title = t.trim(); m.text = x.trim(); save(); renderMemories(); toast('Обновлено ✎');
+      });
+      actions.appendChild(edit);
+      const del = document.createElement('button'); del.className='m-del'; del.textContent='✕';
+      del.addEventListener('click', () => {
+        if (!confirm('Удалить?')) return;
+        S.memories = S.memories.filter(x=>x.id!==m.id); save(); renderMemories(); toast('Удалено 🗑');
+      });
+      actions.appendChild(del);
+      row.appendChild(actions);
+      feed.appendChild(row);
+    });
+  }
+  $('memPhoto').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f){ pendingPhoto=''; return; }
+    const r = new FileReader();
+    r.onload = () => { pendingPhoto = r.result; };
+    r.readAsDataURL(f);
+  });
+  $('memAdd').addEventListener('click', () => {
+    const title=$('memTitle').value.trim(), text=$('memText').value.trim(), date=$('memDate').value;
+    if (!title && !text && !pendingPhoto){ toast('Заполните поле'); return; }
+    S.memories = S.memories || [];
+    S.memories.push({ id:Date.now()+'-'+Math.random().toString(36).slice(2,7), date, title, text, photo:pendingPhoto||'' });
+    save();
+    $('memTitle').value=''; $('memText').value=''; $('memPhoto').value=''; pendingPhoto='';
+    renderMemories(); toast('Добавлено 💌');
+  });
+  $('memSearch').addEventListener('input', e => { memSearchQuery = e.target.value.trim(); renderMemories(); });
+  $('memFilter').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#memFilter .chip').forEach(c=>c.classList.remove('active'));
+    b.classList.add('active'); memFilterMode = b.dataset.filter; renderMemories();
+  });
+
+  /* Цели */
+  function renderGoals(){
+    const list = $('goalsList'); list.innerHTML='';
+    const goals = S.goals || [];
+    const done = goals.filter(g=>g.done).length;
+    $('goalsCount').textContent = goals.length;
+    $('goalsText').textContent = `${done} / ${goals.length}`;
+    $('goalsFill').style.width = goals.length ? (done/goals.length*100).toFixed(1)+'%' : '0%';
+    if (!goals.length){
+      const p = document.createElement('div'); p.className='muted'; p.textContent='Пока нет целей. Добавьте первую 🎯';
+      list.appendChild(p);
+    }
+    goals.forEach(g => {
+      const el = document.createElement('div');
+      el.className = 'goal' + (g.done ? ' done' : '');
+      const check = document.createElement('button');
+      check.className = 'g-check';
+      check.textContent = '✓';
+      check.addEventListener('click', () => {
+        g.done = !g.done; save(); renderGoals();
+      });
+      const body = document.createElement('div'); body.className='g-body';
+      const t = document.createElement('div'); t.className='g-title'; t.textContent = g.title;
+      const s = document.createElement('div'); s.className='g-sub'; s.textContent = g.done ? 'выполнено' : 'в процессе';
+      body.appendChild(t); body.appendChild(s);
+      const del = document.createElement('button'); del.className='g-del'; del.textContent='✕';
+      del.addEventListener('click', () => {
+        if (!confirm('Удалить цель?')) return;
+        S.goals = S.goals.filter(x=>x.id!==g.id); save(); renderGoals();
+      });
+      el.appendChild(check); el.appendChild(body); el.appendChild(del);
+      list.appendChild(el);
+    });
+  }
+  $('goalAdd').addEventListener('click', () => {
+    const v = $('goalInput').value.trim();
+    if (!v){ toast('Введите цель'); return; }
+    S.goals = S.goals || [];
+    S.goals.push({ id:Date.now()+'-'+Math.random().toString(36).slice(2,7), title:v, done:false });
+    save(); $('goalInput').value=''; renderGoals(); toast('Цель добавлена 🎯');
+  });
+  $('goalInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('goalAdd').click(); });
+
+  /* Достижения */
+  function renderAchievements(){
+    const box = $('achieveList'); box.innerHTML='';
+    const rel = diffParts(parseLocal(S.relStart));
+    MILESTONES.forEach(m => {
+      const el = document.createElement('span');
+      el.className = 'ms' + (rel.d >= m ? ' hit' : '');
+      el.textContent = m + ' дн.';
+      box.appendChild(el);
+    });
+  }
+
+  /* Настройки */
+  function bindField(id, key, after){
+    const el = $(id);
+    el.addEventListener('change', () => { S[key] = el.value; save(); if (after) after(); });
+  }
+  bindField('name1','name1', renderIdentity);
+  bindField('name2','name2', renderIdentity);
+  bindField('relDate','relStart', () => { renderSinceLabels(); tick(); renderAchievements(); });
+  bindField('acqDate','acqStart', () => { renderSinceLabels(); tick(); });
+  bindField('bdDate','bdDate', () => { renderSinceLabels(); updateBirthday(); });
+  $('mediaList').addEventListener('change', e => { S.mediaList = e.target.value; save(); renderMediaOfDay(); });
+
+  function bindAvatar(inputId, key, render){
+    $(inputId).addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { S[key] = r.result; save(); render(); };
+      r.readAsDataURL(f);
+    });
+  }
+  bindAvatar('ava1','ava1', renderIdentity);
+  bindAvatar('ava2','ava2', renderIdentity);
+
+  $('wallpaper').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => applyWallpaper(r.result);
+    r.readAsDataURL(f);
+  });
+  $('wallpaperClear').addEventListener('click', () => { applyWallpaper(''); $('wallpaper').value=''; toast('Обои убраны'); });
+  $('palettes').addEventListener('click', e => {
+    const p = e.target.closest('.pal'); if (!p) return;
+    applyPalette(p.dataset.pal);
+  });
+
+  $('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(S,null,2)], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='love-days-backup.json'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000); toast('Экспортировано ⬇️');
+  });
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{ const obj = JSON.parse(r.result); S = Object.assign({}, DEFAULTS, obj); save(); initAll(); toast('Импортировано ⬆️'); }
+      catch(err){ toast('Ошибка импорта'); }
+    };
+    r.readAsText(f);
+  });
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('Сбросить всё?')) return;
+    LS.del('love-app-v3'); S = Object.assign({}, DEFAULTS); save(); initAll(); toast('Сброшено 🗑');
+  });
+
+  $('formatSwitch').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#formatSwitch .chip').forEach(c=>c.classList.remove('active'));
+    b.classList.add('active'); currentFormat = b.dataset.fmt; tick();
+  });
+
+  function switchSection(name){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    const sec = $('sec-'+name); if (sec) sec.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.sec===name));
+    if (name === 'history') renderMemories();
+    if (name === 'goals') { renderGoals(); renderAchievements(); }
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.sec)));
+  document.querySelectorAll('.qa[data-sec]').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.sec)));
+  $('qaCompliment').addEventListener('click', showRandomCompliment);
+
+  function tick(){
+    const relStart = parseLocal(S.relStart), acqStart = parseLocal(S.acqStart);
+    const rel = setTimer('rel', relStart);
+    const acq = setTimer('acq', acqStart);
+    renderFormatInfo(rel);
+    updateAnniversaryProgress(relStart);
+    renderMilestones(rel);
+    renderDiff(rel, acq);
+    updateBirthday();
+    // Love widget
+    const lw = diffParts(relStart);
+    $('lw-d').textContent = lw.d;
+    $('lw-h').textContent = pad(lw.h);
+    $('lw-m').textContent = pad(lw.m);
+    $('lw-s').textContent = pad(lw.s);
+    $('lwSub').textContent = `${S.name1||'Она'} ❤️ ${S.name2||'Он'}`;
+    $('lwBadge').textContent = rel.d > 0 ? '💞 активно' : '✨ скоро';
+  }
+
+  function initAll(){
+    applyTheme(S.theme || 'dark');
+    applyPalette(S.palette || 'pink');
+    applyWallpaper(S.wallpaper || '');
+    renderIdentity();
+    renderSinceLabels();
+    renderQuote();
+    renderMediaOfDay();
+    renderMemories();
+    renderGoals();
+    renderAchievements();
+    if (S.mediaList) $('mediaList').value = S.mediaList;
+    tick();
+  }
+
+  initAll();
+  showRandomCompliment();
+
+  const now = new Date();
+  const delay = 1000 - now.getMilliseconds();
+  setTimeout(() => { tick(); setInterval(tick, 1000); }, delay);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden){ tick(); renderQuote(); renderMediaOfDay(); renderAchievements(); }
+  });
+
+})();
+</script>
+</body>
+</html>
